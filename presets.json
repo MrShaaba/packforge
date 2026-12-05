@@ -1,0 +1,154 @@
+[
+  {
+    "name": "Mixed fleet",
+    "scenario": {
+      "resources": [
+        "cpu",
+        "memory_gb"
+      ],
+      "node_limit": 100000,
+      "hosts": [
+        {
+          "id": "compact-a",
+          "cost_cents": 90,
+          "capacity": {
+            "cpu": 8,
+            "memory_gb": 16
+          }
+        },
+        {
+          "id": "compact-b",
+          "cost_cents": 90,
+          "capacity": {
+            "cpu": 8,
+            "memory_gb": 16
+          }
+        },
+        {
+          "id": "memory-a",
+          "cost_cents": 130,
+          "capacity": {
+            "cpu": 6,
+            "memory_gb": 32
+          }
+        },
+        {
+          "id": "compute-a",
+          "cost_cents": 150,
+          "capacity": {
+            "cpu": 16,
+            "memory_gb": 16
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "id": "render",
+          "demand": {
+            "cpu": 7,
+            "memory_gb": 4
+          }
+        },
+        {
+          "id": "index",
+          "demand": {
+            "cpu": 3,
+            "memory_gb": 20
+          },
+          "allowed_hosts": [
+            "memory-a"
+          ]
+        },
+        {
+          "id": "worker-a",
+          "demand": {
+            "cpu": 2,
+            "memory_gb": 4
+          },
+          "separation": "workers"
+        },
+        {
+          "id": "worker-b",
+          "demand": {
+            "cpu": 2,
+            "memory_gb": 4
+          },
+          "separation": "workers"
+        },
+        {
+          "id": "batch",
+          "demand": {
+            "cpu": 5,
+            "memory_gb": 8
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Complementary shapes",
+    "scenario": {
+      "resources": [
+        "slots",
+        "ram"
+      ],
+      "node_limit": 100000,
+      "hosts": [
+        {
+          "id": "host-1",
+          "cost_cents": 100,
+          "capacity": {
+            "slots": 10,
+            "ram": 10
+          }
+        },
+        {
+          "id": "host-2",
+          "cost_cents": 100,
+          "capacity": {
+            "slots": 10,
+            "ram": 10
+          }
+        },
+        {
+          "id": "host-3",
+          "cost_cents": 100,
+          "capacity": {
+            "slots": 10,
+            "ram": 10
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "id": "job-1",
+          "demand": {
+            "slots": 6,
+            "ram": 2
+          }
+        },
+        {
+          "id": "job-2",
+          "demand": {
+            "slots": 6,
+            "ram": 2
+          }
+        },
+        {
+          "id": "job-3",
+          "demand": {
+            "slots": 4,
+            "ram": 8
+          }
+        },
+        {
+          "id": "job-4",
+          "demand": {
+            "slots": 4,
+            "ram": 8
+          }
+        }
+      ]
+    }
+  }
+]
